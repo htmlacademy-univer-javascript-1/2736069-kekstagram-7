@@ -1395,3 +1395,38 @@ main {
 .hidden {
   display: none;
 }
+
+.error,
+.success {
+  z-index: 10;
+}
+
+.data-error {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  padding: 12px 16px;
+
+  font-size: 20px;
+  text-align: center;
+  color: #ffe753;
+
+  background-color: #d94336;
+}
+
+.img-upload__error {
+  display: block;
+  margin-top: 4px;
+  margin-bottom: 12px;
+
+  font-size: 13px;
+  text-transform: none;
+  color: #ff6b6b;
+}
+
+.text__hashtags + .img-upload__error {
+  margin-top: -14px;
+}
