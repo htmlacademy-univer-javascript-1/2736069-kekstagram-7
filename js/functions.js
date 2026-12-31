@@ -1,3 +1,5 @@
+const MINUTES_IN_HOUR = 60;
+
 const checkStringLength = (string, maxLength) => string.length <= maxLength;
 
 const isPalindrome = (string) => {
@@ -24,6 +26,20 @@ const extractNumber = (value) => {
   return parseInt(result, 10);
 };
 
+const convertTimeToMinutes = (time) => {
+  const [hours, minutes] = time.split(':').map((part) => parseInt(part, 10));
+  return hours * MINUTES_IN_HOUR + minutes;
+};
+
+const isMeetingWithinWorkday = (workStart, workEnd, meetingStart, duration) => {
+  const workStartMinutes = convertTimeToMinutes(workStart);
+  const workEndMinutes = convertTimeToMinutes(workEnd);
+  const meetingStartMinutes = convertTimeToMinutes(meetingStart);
+  const meetingEndMinutes = meetingStartMinutes + duration;
+
+  return meetingStartMinutes >= workStartMinutes && meetingEndMinutes <= workEndMinutes;
+};
+
 checkStringLength('проверяемая строка', 20);
 checkStringLength('проверяемая строка', 18);
 checkStringLength('проверяемая строка', 10);
@@ -41,3 +57,9 @@ extractNumber('а я томат');
 extractNumber(2023);
 extractNumber(-1);
 extractNumber(1.5);
+
+isMeetingWithinWorkday('08:00', '17:30', '14:00', 90);
+isMeetingWithinWorkday('8:0', '10:0', '8:0', 120);
+isMeetingWithinWorkday('08:00', '14:30', '14:00', 90);
+isMeetingWithinWorkday('14:00', '17:30', '08:0', 90);
+isMeetingWithinWorkday('8:00', '17:30', '08:00', 900);
