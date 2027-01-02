@@ -16,16 +16,24 @@ const createThumbnail = ({id, url, description, likes, comments}) => {
   return thumbnail;
 };
 
-const renderThumbnails = (pictures) => {
-  const existingThumbnails = picturesContainerElement.querySelectorAll('.picture');
-  existingThumbnails.forEach((element) => element.remove());
-
+const createThumbnailsFragment = (pictures) => {
   const fragment = document.createDocumentFragment();
+
   pictures.forEach((picture) => {
     fragment.append(createThumbnail(picture));
   });
 
-  picturesContainerElement.append(fragment);
+  return fragment;
+};
+
+const clearThumbnails = () => {
+  const existingThumbnails = picturesContainerElement.querySelectorAll('.picture');
+  existingThumbnails.forEach((element) => element.remove());
+};
+
+const renderThumbnails = (pictures) => {
+  clearThumbnails();
+  picturesContainerElement.append(createThumbnailsFragment(pictures));
 };
 
 export {renderThumbnails};
